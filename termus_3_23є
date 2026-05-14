@@ -1,0 +1,62 @@
+#include <iostream>
+#include <cmath>
+#include <limits>
+#include <iomanip>
+
+const double INF = std::numeric_limits<double>::max();
+
+
+double softExponential(double a, double x) {
+    if (a < 0) {
+        double val = 1.0 - a * (x + a);
+        if (val <= 0) return INF; 
+        return -std::log(val) / a;
+    } 
+    else if (a == 0) {
+        return x;
+    } 
+    else { // a > 0
+        return (std::exp(a * x) - 1.0) / a + a;
+    }
+}
+
+
+double softExponential_derivative(double a, double x) {
+    if (a < 0) {
+        double denominator = 1.0 - a * (x + a);
+        if (std::abs(denominator) < 1e-15) return INF;
+        return 1.0 / denominator;
+    } 
+    else if (a == 0) {
+        return 1.0;
+    } 
+    else { // a > 0
+        return std::exp(a * x);
+    }
+}
+
+int main() {
+    double params[][2] = {
+        {-0.5, 1.0}, 
+        {0.0, 5.0}, 
+        {0.5, 1.0},
+        {-1.0, 0.5}
+    };
+
+    std::cout << std::fixed << std::setprecision(6);
+    std::cout << std::setw(10) << "a" << std::setw(10) << "x" 
+              << std::setw(20) << "softExp(a,x)" 
+              << std::setw(20) << "derivative" << std::endl;
+    std::cout << "------------------------------------------------------------" << std::endl;
+
+    for (auto& p : params) {
+        double a = p[0];
+        double x = p[1];
+        std::cout << std::setw(10) << a 
+                  << std::setw(10) << x 
+                  << std::setw(20) << softExponential(a, x) 
+                  << std::setw(20) << softExponential_derivative(a, x) << std::endl;
+    }
+
+    return 0;
+}

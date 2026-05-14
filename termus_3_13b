@@ -1,0 +1,37 @@
+#include <iostream>
+#include <cmath>
+
+
+void solveLinear(double a, double b, double c, double target_c) {
+   
+    
+    double det = b - a; 
+    
+    if (std::abs(det) < 1e-9) {
+        if (std::abs(a * target_c + c) < 1e-9) {
+            std::cout << "Пряма збігається з x + y = " << target_c << " (безліч розв'язків)" << std::endl;
+        } else {
+            std::cout << "Пряма паралельна x + y = " << target_c << " (розв'язків немає)" << std::endl;
+        }
+    } else {
+        double x = (target_c * b + c) / det;
+        double y = target_c - x;
+        std::cout << "Точка перетину з x + y = " << target_c << ": (" << x << ", " << y << ")" << std::endl;
+    }
+}
+
+int main() {
+    double a, b, c;
+    std::cout << "Введіть коефіцієнти a, b, c для рівняння ax + by + c = 0:" << std::endl;
+    std::cin >> a >> b >> c;
+
+    std::cout << "\nАналіз системи:" << std::endl;
+
+    std::cout << "1) ";
+    solveLinear(a, b, c, 1.0);
+
+    std::cout << "2) ";
+    solveLinear(a, b, c, -1.0);
+
+    return 0;
+}
